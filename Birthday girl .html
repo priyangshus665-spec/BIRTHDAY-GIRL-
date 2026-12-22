@@ -1,0 +1,487 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100d0a">
+<title>For My Elder Sister | With Love, Priyangshu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#100d0a;
+--gold:#c9a66d;
+--light:#f3dfb8;
+--cream:#f8f0e3;
+--muted:#b9aa91;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+background:var(--bg);
+color:var(--cream);
+font-family:Montserrat,sans-serif;
+overflow-x:hidden;
+}
+
+#particles{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:5;
+overflow:hidden;
+}
+
+.particle{
+position:absolute;
+width:3px;
+height:3px;
+background:#f3d69a;
+border-radius:50%;
+box-shadow:0 0 12px #eac77d;
+animation:rise linear infinite;
+opacity:0;
+}
+
+@keyframes rise{
+0%{transform:translateY(100vh);opacity:0}
+15%{opacity:.8}
+85%{opacity:.7}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+.hero{
+min-height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:100px 20px;
+overflow:hidden;
+background:
+radial-gradient(ellipse at center,#392a18 0%,#17120c 40%,#100d0a 75%);
+}
+
+.hero:before{
+content:"";
+position:absolute;
+width:480px;
+height:480px;
+border:1px solid #c8a66b35;
+border-radius:50%;
+box-shadow:0 0 100px #c8a66b13,inset 0 0 80px #c8a66b12;
+animation:rotate 35s linear infinite;
+}
+
+.hero:after{
+content:"";
+position:absolute;
+width:350px;
+height:350px;
+border:1px solid #c8a66b25;
+border-radius:50%;
+}
+
+@keyframes rotate{
+to{transform:rotate(360deg)}
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.top-label{
+font-size:10px;
+letter-spacing:5px;
+color:var(--gold);
+margin-bottom:35px;
+}
+
+.hero h1{
+font:500 clamp(48px,9vw,92px)/1.05 "Cormorant Garamond",serif;
+}
+
+.hero h1 em{
+display:block;
+font-weight:400;
+color:var(--light);
+}
+
+.name{
+font:60px Allura,cursive;
+color:var(--gold);
+margin:18px 0;
+text-shadow:0 0 20px #d9b36d55;
+animation:shine 4s ease-in-out infinite alternate;
+}
+
+@keyframes shine{
+from{text-shadow:0 0 8px #d9b36d33}
+to{text-shadow:0 0 35px #f2d69b99}
+}
+
+.hero p{
+font-size:10px;
+letter-spacing:3px;
+color:#d0c2a9;
+margin:20px 0 35px;
+}
+
+.gold-line{
+height:1px;
+width:75px;
+background:var(--gold);
+margin:25px auto;
+}
+
+.btn{
+display:inline-block;
+border:1px solid var(--gold);
+padding:16px 30px;
+color:var(--light);
+text-decoration:none;
+font-size:9px;
+letter-spacing:3px;
+transition:.4s;
+}
+
+.btn:hover{
+background:var(--gold);
+color:#100d0a;
+box-shadow:0 0 30px #c8a66b55;
+}
+
+.scroll{
+position:absolute;
+bottom:25px;
+font-size:9px;
+letter-spacing:4px;
+color:var(--muted);
+z-index:2;
+}
+
+section{
+padding:100px 8%;
+}
+
+.letter-section{
+background:linear-gradient(130deg,#19140e,#100d0a);
+}
+
+.heading{
+text-align:center;
+margin-bottom:55px;
+}
+
+.heading small{
+color:var(--gold);
+letter-spacing:5px;
+font-size:9px;
+}
+
+.heading h2{
+font:500 clamp(38px,6vw,60px) "Cormorant Garamond",serif;
+margin-top:15px;
+}
+
+.letter{
+max-width:800px;
+margin:auto;
+padding:55px 50px;
+border:1px solid #c8a66b50;
+position:relative;
+background:linear-gradient(145deg,#1d1810,#120f0b);
+box-shadow:0 20px 80px #00000040;
+}
+
+.letter:before,
+.letter:after{
+content:"✦";
+position:absolute;
+color:var(--gold);
+font-size:20px;
+}
+
+.letter:before{
+top:15px;
+left:20px;
+}
+
+.letter:after{
+bottom:15px;
+right:20px;
+}
+
+.letter h3{
+font:500 35px "Cormorant Garamond",serif;
+color:var(--light);
+margin-bottom:28px;
+}
+
+.letter p{
+font-size:12px;
+line-height:2.5;
+color:#cbbda7;
+margin-bottom:20px;
+text-align:left;
+}
+
+.letter .highlight{
+color:var(--light);
+}
+
+.signature{
+font:48px Allura,cursive;
+color:var(--gold);
+margin-top:30px;
+text-align:right;
+text-shadow:0 0 20px #c8a66b44;
+}
+
+.signature-label{
+text-align:right;
+font-size:9px;
+letter-spacing:3px;
+color:var(--muted);
+margin-top:5px;
+}
+
+.closing{
+text-align:center;
+background:
+radial-gradient(ellipse at center,#392a18 0%,#17120c 45%,#100d0a 80%);
+}
+
+.closing h2{
+font:500 clamp(42px,7vw,75px) "Cormorant Garamond",serif;
+}
+
+.closing h2 em{
+color:var(--gold);
+}
+
+.closing p{
+font-size:11px;
+line-height:2.2;
+color:var(--muted);
+margin:25px auto;
+max-width:520px;
+}
+
+.closing .name{
+font-size:58px;
+}
+
+footer{
+padding:30px 15px;
+text-align:center;
+border-top:1px solid #c8a66b35;
+color:#93846c;
+font-size:9px;
+letter-spacing:3px;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(30px);
+transition:1.2s ease;
+}
+
+.reveal.show{
+opacity:1;
+transform:translateY(0);
+}
+
+@media(max-width:600px){
+.hero:before{
+width:310px;
+height:310px;
+}
+.hero:after{
+width:240px;
+height:240px;
+}
+.name{font-size:49px}
+section{padding:75px 6%}
+.letter{padding:45px 23px}
+.letter h3{font-size:30px}
+.letter p{font-size:11px;line-height:2.3}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<!-- OPENING -->
+<section class="hero">
+
+<div class="hero-content reveal">
+
+<div class="top-label">
+A LETTER FROM THE HEART
+</div>
+
+<h1>
+Happy Birthday
+<em>Dear Sister</em>
+</h1>
+
+<div class="name">To My Elder Sister</div>
+
+<div class="gold-line"></div>
+
+<p>WITH RESPECT · LOVE · COUNTLESS BLESSINGS</p>
+
+<a href="#letter" class="btn">
+READ MY LETTER ✦
+</a>
+
+</div>
+
+<div class="scroll">A MESSAGE FROM PRIYANSHU ↓</div>
+
+</section>
+
+<!-- COMPLETE PERSONAL LETTER -->
+<section class="letter-section" id="letter">
+
+<div class="heading reveal">
+
+<small>WORDS FROM MY HEART</small>
+
+<h2>A Letter Just For You</h2>
+
+</div>
+
+<div class="letter reveal">
+
+<h3>Dear Didi,</h3>
+
+<p>
+First of all, <span class="highlight">a very Happy Birthday to you!</span>
+I hope this beautiful day brings a special smile to your face and fills your heart with happiness.
+</p>
+
+<p>
+There is something I really wanted to tell you. I feel a little sad that I cannot be physically present with you on your special day. I genuinely wish I could be there to celebrate this beautiful occasion with you, share the happiness and make another wonderful memory together.
+</p>
+
+<p>
+But even though I cannot be there in person, please never think that my wishes are any less special. Distance cannot change the respect, care and affection I have for you. Today, my thoughts and blessings are with you.
+</p>
+
+<p>
+Didi, you deserve so much happiness in life. I sincerely wish that every new chapter of your journey brings you peace, success, good health and beautiful opportunities. May you always have the strength to face every challenge and the courage to follow everything your heart dreams of.
+</p>
+
+<p>
+Thank you for being such a special part of my life. Your presence means more than words can properly express. I may not always say everything, but I truly value you and wish nothing but the best for you.
+</p>
+
+<p>
+I hope this coming year gives you countless reasons to smile, moments worth remembering and happiness that stays with you for a long, long time.
+</p>
+
+<p>
+Once again, <span class="highlight">Happy Birthday, Didi.</span> Please enjoy your day to the fullest. I am sending you my warmest wishes, lots of respect and all my love, even from afar.
+</p>
+
+<div class="gold-line"></div>
+
+<p style="margin-bottom:0">
+With all my love, respect and best wishes.
+</p>
+
+<div class="signature">
+Yours, Priyanshu
+</div>
+
+<div class="signature-label">
+YOUR LOVING YOUNGER BROTHER
+</div>
+
+</div>
+</section>
+
+<!-- FINAL GREETING -->
+<section class="closing">
+
+<div class="reveal">
+
+<div class="top-label">
+ONE LAST THING
+</div>
+
+<h2>
+Stay Happy.<br>
+<em>Stay Blessed.</em>
+</h2>
+
+<div class="gold-line"></div>
+
+<p>
+No matter how far I am today, you will always have a special place in my heart. May your life always be filled with happiness, peace and beautiful moments.
+</p>
+
+<div class="name">Happy Birthday, Didi!</div>
+
+<p>WITH LOVE, PRIYANSHU</p>
+
+</div>
+
+</section>
+
+<footer>
+A PERSONAL BIRTHDAY LETTER
+<br><br>
+MADE WITH LOVE BY PRIYANSHU
+</footer>
+
+<script>
+
+// Floating golden particles
+const holder=document.getElementById("particles");
+
+for(let i=0;i<45;i++){
+const p=document.createElement("div");
+p.className="particle";
+p.style.left=Math.random()*100+"%";
+p.style.animationDuration=(7+Math.random()*12)+"s";
+p.style.animationDelay=(Math.random()*12)+"s";
+const size=(2+Math.random()*3)+"px";
+p.style.width=size;
+p.style.height=size;
+holder.appendChild(p);
+}
+
+// Elegant scroll animations
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>{
+observer.observe(el);
+});
+
+</script>
+
+</body>
+</html>
